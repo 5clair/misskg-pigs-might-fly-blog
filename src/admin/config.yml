@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: OWNER/REPO
+  repo: 5clair/misskg-pigs-might-fly-blog
   branch: main
 
 local_backend: true
