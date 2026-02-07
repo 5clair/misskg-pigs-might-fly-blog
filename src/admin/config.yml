@@ -1,5 +1,6 @@
 backend:
-  name: git-gateway
+  name: github
+  repo: OWNER/REPO
   branch: main
 
 local_backend: true
