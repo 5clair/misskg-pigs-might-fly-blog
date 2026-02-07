@@ -1,0 +1,108 @@
+backend:
+  name: git-gateway
+  branch: main
+
+local_backend: true
+
+media_folder: "src/assets/images/uploads"
+public_folder: "/assets/images/uploads"
+
+locale: "fr"
+
+slug:
+  encoding: "ascii"
+  clean_accents: true
+
+collections:
+  - name: "posts"
+    label: "Articles"
+    label_singular: "Article"
+    folder: "src/posts"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    nested:
+      depth: 2
+    meta:
+      path:
+        widget: "parent"
+        label: "Dossier"
+    summary: "{{title}} — {{date | date('DD/MM/YYYY')}}"
+    sortable_fields:
+      fields: ["title", "date"]
+      default:
+        field: "date"
+        direction: "Descending"
+    fields:
+      - label: "Titre"
+        name: "title"
+        widget: "string"
+      - label: "Description"
+        name: "description"
+        widget: "string"
+      - label: "Date de publication"
+        name: "date"
+        widget: "datetime"
+        format: "YYYY-MM-DD"
+        date_format: "DD/MM/YYYY"
+        time_format: false
+      - label: "Date de mise à jour"
+        name: "updated"
+        widget: "datetime"
+        format: "YYYY-MM-DD"
+        date_format: "DD/MM/YYYY"
+        time_format: false
+        required: false
+      - label: "Catégories"
+        name: "tags"
+        widget: "select"
+        multiple: true
+        options:
+          - { label: "6ème", value: "6eme" }
+          - { label: "5ème", value: "5eme" }
+          - { label: "4ème", value: "4eme" }
+          - { label: "3ème", value: "3eme" }
+        required: false
+      - label: "Image de couverture"
+        name: "image"
+        widget: "image"
+        required: false
+        media_folder: "/src/assets/images/uploads"
+        public_folder: "/assets/images/uploads"
+      - label: "Texte alternatif de l'image"
+        name: "alt"
+        widget: "string"
+        required: false
+      - label: "Brouillon"
+        name: "draft"
+        widget: "boolean"
+        default: false
+        required: false
+      - label: "Contenu"
+        name: "body"
+        widget: "markdown"
+
+  - name: "pages"
+    label: "Pages"
+    label_singular: "Page"
+    files:
+      - label: "Page d'accueil"
+        name: "home"
+        file: "src/pages/index.njk"
+        fields:
+          - label: "Layout"
+            name: "layout"
+            widget: "hidden"
+            default: "base"
+          - label: "Permalink"
+            name: "permalink"
+            widget: "hidden"
+            default: "/index.html"
+          - label: "Titre"
+            name: "title"
+            widget: "string"
+          - label: "Description"
+            name: "description"
+            widget: "string"
+          - label: "Contenu"
+            name: "body"
+            widget: "markdown"
